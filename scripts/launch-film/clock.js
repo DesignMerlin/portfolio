@@ -126,7 +126,7 @@
       if (t.every) t.at = vt + t.every;
       else timers.delete(id);
       try {
-        typeof t.cb === "function" ? t.cb(...t.args) : 0;
+        if (typeof t.cb === "function") t.cb(...t.args);
       } catch (e) {
         console.error(e);
       }

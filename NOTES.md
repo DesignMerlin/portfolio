@@ -526,5 +526,12 @@ Measured on a 390×844 touch viewport with the CPU slowed 4× (a mid-range Andro
   - `compose.mjs` steps `compositor.html` (the site's fonts and motion tokens) through `edit.mjs`, the edit decision list: shots, plates, camera moves (kept inside the plate's edges), captions, the opening stroke and click, the split, whip pan, dissolve, zoom-out and end card.
   - `audio.mjs` synthesises the soundtrack from scratch, so it's entirely Samuel's: an original piece at 120 BPM (every whole second is a beat, so every cut lands on one) shaped to the acts, plus each sound effect from the edit's cue list (felt tip, tag ticks, box snaps, peel, whooshes, tap, chime, the four detail sounds, brush and marker, pop). Mixed to about −15 dB RMS in the main groove, dropping for the quote and the end card, soft-limited.
   - `encode.mjs` puts frames and sound together with the full ffmpeg from ffmpeg-static.
-- Rebuild after the site changes (site running on :3000): record, compose, audio, encode, in that order. `sheet.cjs` makes a contact sheet of any plate or of the final frames, for checking by eye.
+- Rebuild after the site changes (site running on :3000): record, compose, audio, encode, in that order. `sheet.mjs` makes a contact sheet of any plate or of the final frames, for checking by eye.
 - Not made yet: the 30 s vertical cut and the 15 s teaser from the storyboard.
+
+## 2026-12-03: Codebase check
+- The live site's robots.txt, sitemap and share image (og:image) all pointed at http://localhost:3000: `siteUrl` fell back to localhost because NEXT_PUBLIC_SITE_URL isn't set on Vercel, so shared links showed no preview image. It now falls back to Vercel's production address (VERCEL_PROJECT_PRODUCTION_URL, set at build); a custom domain in NEXT_PUBLIC_SITE_URL still wins.
+- The sitemap came from the MDX case studies, so it listed a hidden project (/work/immigify, a 404) and missed iExcelo, Voxdeed, PowerRoute, LAGProperties and Fysi. It now uses getProjects(), the list the site shows. robots.txt keeps crawlers out of /api/ and /wall-admin.
+- Lint had two errors from the launch-film scripts (a require() in sheet.cjs, now sheet.mjs, and a bare expression in clock.js). Fixed.
+- interact.mjs takes BASE to test any server (defaults to :3100).
+- Not changed, noted: four files nothing imports (components/home/ask-ai-links.tsx, contact-composer.tsx, portrait.tsx, components/ui/use-media-query.ts); the case-study prototypes are wired into MDX but not shown on project pages (lazy, so they cost nothing to load). Each page loads about 300 KB of JavaScript (compressed): React and Next.js about 113 KB, Motion 50 KB, matter-js about 43 KB on the home page only; Motion's LazyMotion would save about 30 KB.
