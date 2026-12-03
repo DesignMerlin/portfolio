@@ -1,5 +1,11 @@
-/** Public URL. Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is bought. */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/**
+ * Public URL, for the sitemap, robots.txt and the share images. NEXT_PUBLIC_SITE_URL wins (set it once a
+ * custom domain is bought); on Vercel it's otherwise the project's production address, which Vercel sets
+ * at build time. Without either (a local build) it's localhost.
+ */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
 export const nav = [
   { href: "/", label: "Home", match: (p: string) => p === "/" },

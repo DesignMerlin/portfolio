@@ -3,7 +3,8 @@
 import { chromium } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
-const base = "http://localhost:3100";
+// The site under test: BASE=http://localhost:3000 node scripts/interact.mjs <shots dir>
+const base = process.env.BASE ?? "http://localhost:3100";
 const out = process.argv[2] ?? "screenshots/interact";
 await mkdir(out, { recursive: true });
 
