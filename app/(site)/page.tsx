@@ -78,8 +78,6 @@ export default async function HomePage() {
         photo={heroPhoto}
         intro={heroIntro}
       />
-      <ServicesSection services={skills} />
-
       <section id="work" aria-labelledby="work-title" className="mx-auto max-w-[1320px] px-4 pt-14 sm:px-8 lg:pt-20">
         <div className="mb-8">
           <SectionHeading id="work-title" sub="A carefully picked showcase of projects that highlight my commitment to this design industry.">
@@ -102,6 +100,8 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      <ServicesSection services={skills} />
 
       <WorkExperience jobs={workExperience} />
 
