@@ -9,8 +9,6 @@ import type { RopeEngine } from "@/components/home/rope-carousel/rope-engine";
 import { defaultRopeSettings, type RopeCarouselSettings } from "@/components/home/rope-carousel/settings";
 
 // One highlighter colour per page
-const tints = ["#c4b5fd", "#fde047", "#fdba74", "#f9a8d4", "#86efac"];
-
 /**
  * Rope curved carousel. Notebook pages are pegged along a hanging rope and
  * flow along it in an endless loop. Each page follows the rope's curve,
@@ -162,7 +160,6 @@ export function RopeCarousel({
               >
                 <NotebookCard
                   svc={svc}
-                  tint={tints[i % count % tints.length]!}
                   radius={settings.radius}
                   shadow={settings.cardShadow}
                 />

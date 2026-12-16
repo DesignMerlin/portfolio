@@ -107,38 +107,49 @@ export const workExperience: Job[] = [
   { company: "LAGProperties", role: "UI/UX Designer", years: "2024", logo: "/brand/lagproperties.webp" },
 ];
 
-export type Skill = { name: string; line: string; detail: string; tools: string[] };
+/** A rope-carousel card: the skill, one line on it, and small chips for what it covers */
+export type Skill = { name: string; line: string; chips: string[]; detail?: string; tools?: string[] };
 
 export const skills: Skill[] = [
   {
     name: "Interaction design",
     line: "I design how AI products behave, not just how they look.",
+    chips: ["Prototypes", "Micro-interactions", "Motion design"],
     detail: "Conversational agents, streaming states, and flows people can trust when the stakes are high.",
     tools: ["AI agent and conversational interfaces", "Interaction design and prototyping", "User research and usability testing", "Accessibility"],
   },
   {
     name: "Product design",
     line: "I turn rough ideas into products people can actually use.",
+    chips: ["Web apps", "Mobile apps", "SaaS", "Dashboards"],
     detail: "MVPs, investor decks, and the thinking that holds them together.",
     tools: ["MVP design", "Pitch decks", "Storyboards", "Figma, Figma Make"],
   },
   {
     name: "Design systems",
     line: "I build the system so the team can move fast without breaking things.",
+    chips: ["Components", "Tokens"],
     detail: "Tokens, components, and documentation that make design-to-dev handoff boring in the best way.",
     tools: ["Design tokens (100+ shipped at Immigify)", "Component libraries", "Accessibility standards", "Developer handoff and specs"],
   },
   {
     name: "Website design",
     line: "I build sites that ship, not mockups that wait.",
+    chips: ["Landing pages", "E-commerce", "Marketing websites"],
     detail: "From first sketch to live URL, no handoff required.",
     tools: ["Framer", "Figma", "Vercel", "AI-assisted build workflows"],
   },
   {
     name: "Visual design",
     line: "I make brands look like they mean it.",
+    chips: ["Logos", "Brand identity", "Flyers", "Static ads"],
     detail: "Identity, campaigns, and the details that make a brand feel expensive.",
     tools: ["Adobe Creative Suite", "Logo and brand identity", "Social media visuals", "Campaign design"],
+  },
+  {
+    name: "UX audit",
+    line: "I find where people get stuck, and show what to fix first.",
+    chips: ["UX evaluation", "User journeys", "Interface redesign"],
   },
 ];
 
