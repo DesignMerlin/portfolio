@@ -645,11 +645,7 @@ html[data-motion="reduce"] .collapse-grid {
   --nb-ink-2: #3f434c;
   --nb-rule: rgb(84 132 206 / 0.26);
   --nb-margin: rgb(222 82 82 / 0.5);
-  --nb-chip: rgb(17 19 24 / 0.045);
-  --nb-chip-hi: rgb(255 255 255 / 0.95);
-  --nb-chip-lo: rgb(17 19 24 / 0.07);
-  --nb-chip-edge: rgb(17 19 24 / 0.09);
-  --nb-chip-drop: rgb(17 19 24 / 0.12);
+  --nb-chip: rgb(17 19 24 / 0.06);
   --nb-edge: transparent;
   aspect-ratio: var(--rc-ratio);
   overflow: hidden;
@@ -678,11 +674,7 @@ html[data-motion="reduce"] .collapse-grid {
   --nb-ink-2: #c3c7cf;
   --nb-rule: rgb(150 178 235 / 0.16);
   --nb-margin: rgb(255 120 120 / 0.42);
-  --nb-chip: rgb(255 255 255 / 0.05);
-  --nb-chip-hi: rgb(255 255 255 / 0.2);
-  --nb-chip-lo: rgb(0 0 0 / 0.3);
-  --nb-chip-edge: rgb(255 255 255 / 0.07);
-  --nb-chip-drop: rgb(0 0 0 / 0.4);
+  --nb-chip: rgb(255 255 255 / 0.07);
   --nb-edge: rgb(255 255 255 / 0.08);
 }
 /* The skill, big and tight over two ruled lines, as if written with a thick marker */
@@ -704,9 +696,8 @@ html[data-motion="reduce"] .collapse-grid {
   color: var(--nb-ink-2);
   text-wrap: pretty;
 }
-/* What it covers: small liquid-glass chips on the last two rules, one blank rule under the line. Each chip plus its row gap is one
-   rule tall, so the rows sit on the lines. No backdrop blur: under them is plain paper, so a blur would
-   cost a GPU layer per chip on every swinging card and show nothing */
+/* What it covers: small flat chips on the last two rules, one blank rule under the line. Each chip plus
+   its row gap is one rule tall, so the rows sit on the lines */
 .notebook-chips {
   display: flex;
   flex-wrap: wrap;
@@ -731,12 +722,7 @@ html[data-motion="reduce"] .collapse-grid {
   letter-spacing: -0.01em;
   white-space: nowrap;
   color: var(--nb-ink-2);
-  background: linear-gradient(180deg, var(--nb-chip-hi) -160%, transparent 70%), var(--nb-chip);
-  box-shadow:
-    inset 0 1px 0 var(--nb-chip-hi),
-    inset 0 -1px 0 var(--nb-chip-lo),
-    0 0 0 1px var(--nb-chip-edge),
-    0 1.2cqw 2.4cqw -1.2cqw var(--nb-chip-drop);
+  background: var(--nb-chip);
 }
 
 /* ------------------------------------------------------------------
