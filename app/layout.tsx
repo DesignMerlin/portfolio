@@ -21,6 +21,15 @@ const cabinet = localFont({
   display: "swap",
 });
 
+// The same files again for the intro's name, with display: block. The page's headings swap (text first,
+// in a fallback); the intro is one huge word on an empty screen, so it waits for its font (preloaded,
+// usually in by first paint) instead of flashing in a fallback. Same URLs, so nothing extra downloads.
+const cabinetIntro = localFont({
+  src: [{ path: "./fonts/CabinetGrotesk-Bold.woff2", weight: "700" }],
+  variable: "--font-cabinet-intro",
+  display: "block",
+});
+
 // Body text, buttons and labels
 const geist = Geist({
   subsets: ["latin"],
@@ -67,7 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [profile, projects] = await Promise.all([getProfile(), getProjects()]);
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${cabinet.variable} ${geist.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${cabinet.variable} ${cabinetIntro.variable} ${geist.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>
