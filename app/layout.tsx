@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Intro } from "@/components/site/intro";
 import { CommandMenu } from "@/components/site/command-menu";
 import { MotionPrefs } from "@/components/site/motion-toggle";
@@ -8,13 +9,23 @@ import { getProjects } from "@/lib/projects";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Everything: headings, body, buttons
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
+// Headings and display type. Self-hosted: scripts/fetch-fonts.mjs fetches the file before dev and build
+const cabinet = localFont({
+  // Static weights (the same size as the variable file, and immune to engines that drop font variations).
+  // There's no 600: headings set at 600 take Bold, as the browser's weight matching does
+  src: [
+    { path: "./fonts/CabinetGrotesk-Medium.woff2", weight: "500" },
+    { path: "./fonts/CabinetGrotesk-Bold.woff2", weight: "700" },
+  ],
+  variable: "--font-cabinet",
   display: "swap",
-  // Static weights, not the variable file: WebKit renders the variable font's small sizes too heavy
-  weight: ["400", "500", "600", "700"],
+});
+
+// Body text, buttons and labels
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -56,7 +67,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [profile, projects] = await Promise.all([getProfile(), getProjects()]);
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${cabinet.variable} ${geist.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <noscript>

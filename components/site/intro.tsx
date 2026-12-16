@@ -264,7 +264,7 @@ export function Intro({ name }: { name: string }) {
       <div data-intro-content className="relative flex h-full flex-col items-center justify-center px-4 sm:px-8">
         <div
           ref={wordRef}
-          className="grid font-sans text-[calc((100vw-2rem)/3.2)] leading-[0.9] font-bold whitespace-nowrap sm:text-[calc((100vw-4rem)/3.2)]"
+          className="grid font-display text-[calc((100vw-2rem)/3.2)] leading-[0.9] font-bold whitespace-nowrap sm:text-[calc((100vw-4rem)/3.2)]"
         >
           {/* The ghost: where each letter is going. Both layers set each letter in its own box, so the
               tight fit comes from a negative margin per letter (letter-spacing doesn't apply between boxes) */}
