@@ -6,7 +6,8 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { inflateRawSync } from "node:zlib";
 
 // Static weights: the same size as the variable file, and immune to engines that drop font variations
-const wanted = ["CabinetGrotesk-Medium.woff2", "CabinetGrotesk-Bold.woff2"];
+// (The .otf is for the share image: next/og can't read woff2)
+const wanted = ["CabinetGrotesk-Medium.woff2", "CabinetGrotesk-Bold.woff2", "CabinetGrotesk-Bold.otf"];
 const missing = wanted.filter((w) => !existsSync(`app/fonts/${w}`));
 if (!missing.length) process.exit(0);
 
@@ -30,7 +31,7 @@ for (let i = 0; i < count; i++) {
   const commentLen = zip.readUInt16LE(p + 32);
   const local = zip.readUInt32LE(p + 42);
   const name = zip.toString("utf8", p + 46, p + 46 + nameLen);
-  const hit = missing.find((w) => name.endsWith(`/WEB/fonts/${w}`));
+  const hit = missing.find((w) => name.endsWith(`/WEB/fonts/${w}`) || name.endsWith(`/OTF/${w}`));
   if (hit) {
     const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
     const data = zip.subarray(start, start + size);
