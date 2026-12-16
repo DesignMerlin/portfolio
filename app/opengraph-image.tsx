@@ -63,30 +63,30 @@ export default async function OpengraphImage() {
           }}
         />
 
-        {/* Left: who, what, where */}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 0 60px 72px", width: 760 }}>
+        {/* Left: who, what, where. It all ends by y≈500: X lays its domain label over the image's bottom-left
+            corner, so that strip stays empty */}
+        <div style={{ display: "flex", flexDirection: "column", padding: "54px 0 0 72px", width: 760 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 24, fontWeight: 500, color: INK_2 }}>
             <div style={{ width: 12, height: 12, borderRadius: 12, background: SIGNAL, boxShadow: "0 0 0 6px rgba(26,127,82,0.14)" }} />
             {nb("Open to full-time roles, remote or relocation")}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontFamily: "Cabinet", fontWeight: 700, fontSize: 128, lineHeight: 0.92 }}>
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 34 }}>
+            <div style={{ display: "flex", fontFamily: "Cabinet", fontWeight: 700, fontSize: 116, lineHeight: 0.92 }}>
               {[..."Samuel"].map((ch, i) => (
                 <span key={i} style={{ color: LETTERS[i % LETTERS.length], marginRight: -3 }}>
                   {ch}
                 </span>
               ))}
             </div>
-            <div style={{ display: "flex", fontFamily: "Cabinet", fontWeight: 700, fontSize: 128, lineHeight: 0.98, letterSpacing: -3 }}>Ekwenze</div>
-            <div style={{ display: "flex", flexDirection: "column", marginTop: 28, fontSize: 34, lineHeight: 1.28, color: INK_2 }}>
+            <div style={{ display: "flex", fontFamily: "Cabinet", fontWeight: 700, fontSize: 116, lineHeight: 0.98, letterSpacing: -3 }}>Ekwenze</div>
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 22, fontSize: 32, lineHeight: 1.28, color: INK_2 }}>
               {TAGLINE.map((l) => (
                 <span key={l}>{nb(l)}</span>
               ))}
             </div>
-          </div>
 
-          <div style={{ display: "flex", gap: 10 }}>
+            <div style={{ display: "flex", gap: 10, marginTop: 26 }}>
             {DOMAINS.map((d) => (
               <div
                 key={d}
@@ -105,6 +105,7 @@ export default async function OpengraphImage() {
                 {nb(d)}
               </div>
             ))}
+            </div>
           </div>
         </div>
 
