@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: Props) {
                 rel="noopener noreferrer"
                 className="pressable group inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-small font-medium text-paper hover:opacity-90"
               >
-                Visit site
+                {detail.siteLabel ?? "Visit site"}
                 <span className="sr-only"> ({new URL(detail.site).hostname}, opens in a new tab)</span>
                 <ArrowUpRight className="transition-transform duration-[var(--dur-quick)] ease-[var(--ease-enter)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
