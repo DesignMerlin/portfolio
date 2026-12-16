@@ -542,3 +542,11 @@ Measured on a 390×844 touch viewport with the CPU slowed 4× (a mid-range Andro
 - Cabinet Grotesk is from Fontshare (ITF Free Font License): self-hosting on our own site is allowed, redistributing the file isn't, and this repo is public. So the files are gitignored and `scripts/fetch-fonts.mjs` downloads them before `pnpm dev` / `pnpm build` (also on Vercel); next/font/local then serves them from our domain. If Fontshare is down and the files aren't cached, the build fails loudly rather than shipping fallback headings.
 - Cabinet uses its static Medium (500) and Bold (700) files, ~41 KB together, same as the variable file. It has no 600, so headings set at 600 render Bold.
 - Geist comes from next/font/google (one variable file). Playwright's Windows WebKit drops font variations, so every Geist weight looks the same there; that's the test engine, not Safari (Geist from Google was the body font before and looked right). Don't "fix" it with Geist's static files: they're ~46 KB each.
+
+## 2026-12-16: Rope carousel chips + UX audit card
+
+- Each notebook card now ends with small liquid-glass chips for what the skill covers (Samuel's list), on the last two ruled lines. The line above ends on rule 8 instead of 10. Chip + row gap = one rule, so rows sit on the lines; 14px text / 28px tall on desktop (Samuel's reference), ~11.7px on a 272px phone card (everything is in cqw).
+- Chips skip backdrop blur: under them is plain paper, and ~40 blurred layers on swinging cards would cost frames on phones for nothing. The glass is the rim highlight, inner shade and edge, from `--nb-chip-*` per theme.
+- Highlighter behind the titles removed (Samuel). The per-card tints went with it.
+- New sixth card, UX audit: "I find where people get stuck, and show what to fix first." Chips: UX evaluation, User journeys, Interface redesign (the wording in Samuel's reference screenshot). Interaction design's chips (Samuel: "prototype, and respective one"): Prototypes, Micro-interactions, Motion design. TODO: Samuel to confirm the UX audit line and those chips.
+- `Skill.detail` / `tools` are optional now; nothing renders them.

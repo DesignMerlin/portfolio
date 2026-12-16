@@ -2,13 +2,13 @@ import type { Skill } from "@/content/about";
 
 /**
  * A page torn out of a spiral notebook: perforated top edge, ruled lines,
- * a red margin, and just two things written on it, big: the skill, over two
- * lines with a highlighter through it, and one line on what it means.
+ * a red margin, the skill written big, one line on what it means, and small
+ * glass chips for what it covers.
  * Everything is sized in container units, so the writing stays on the lines
  * at any card width. The paper is the same in both
  * themes; it's an object hanging in the room, not part of the UI chrome.
  */
-export function NotebookCard({ svc, tint, radius, shadow }: { svc: Skill; tint: string; radius: number; shadow: boolean }) {
+export function NotebookCard({ svc, radius, shadow }: { svc: Skill; radius: number; shadow: boolean }) {
   return (
     <div className="relative mt-[10px] [container-type:inline-size]">
       {/* Shadow on its own layer: the torn edge is a mask, which would clip a shadow on the page itself */}
@@ -20,10 +20,15 @@ export function NotebookCard({ svc, tint, radius, shadow }: { svc: Skill; tint: 
         />
       ) : null}
       <article className="notebook-page relative" style={{ borderRadius: radius }}>
-        <h3 className="notebook-title">
-          <span style={{ "--hl": tint } as React.CSSProperties}>{svc.name}</span>
-        </h3>
+        <h3 className="notebook-title">{svc.name}</h3>
         <p className="notebook-line">{svc.line}</p>
+        <ul className="notebook-chips" aria-label={`${svc.name} covers`}>
+          {svc.chips.map((c) => (
+            <li key={c} className="notebook-chip">
+              {c}
+            </li>
+          ))}
+        </ul>
       </article>
     </div>
   );

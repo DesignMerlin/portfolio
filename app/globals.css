@@ -645,11 +645,16 @@ html[data-motion="reduce"] .collapse-grid {
   --nb-ink-2: #3f434c;
   --nb-rule: rgb(84 132 206 / 0.26);
   --nb-margin: rgb(222 82 82 / 0.5);
-  --nb-hl: 80%;
+  --nb-chip: rgb(17 19 24 / 0.045);
+  --nb-chip-hi: rgb(255 255 255 / 0.95);
+  --nb-chip-lo: rgb(17 19 24 / 0.07);
+  --nb-chip-edge: rgb(17 19 24 / 0.09);
+  --nb-chip-drop: rgb(17 19 24 / 0.12);
   --nb-edge: transparent;
   aspect-ratio: var(--rc-ratio);
   overflow: hidden;
-  /* The skill at the top; what it means at the bottom, its last line on the tenth rule of every page */
+  /* The skill at the top; what it means at the bottom, its last line on the eighth rule of every page,
+     and the chips on the two rules below it */
   display: flex;
   flex-direction: column;
   padding: var(--lh) 6cqw calc(100cqw / var(--rc-ratio) - 10 * var(--lh)) calc(var(--margin) + 4cqw);
@@ -673,7 +678,11 @@ html[data-motion="reduce"] .collapse-grid {
   --nb-ink-2: #c3c7cf;
   --nb-rule: rgb(150 178 235 / 0.16);
   --nb-margin: rgb(255 120 120 / 0.42);
-  --nb-hl: 42%;
+  --nb-chip: rgb(255 255 255 / 0.05);
+  --nb-chip-hi: rgb(255 255 255 / 0.2);
+  --nb-chip-lo: rgb(0 0 0 / 0.3);
+  --nb-chip-edge: rgb(255 255 255 / 0.07);
+  --nb-chip-drop: rgb(0 0 0 / 0.4);
   --nb-edge: rgb(255 255 255 / 0.08);
 }
 /* The skill, big and tight over two ruled lines, as if written with a thick marker */
@@ -685,16 +694,7 @@ html[data-motion="reduce"] .collapse-grid {
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
-.notebook-title span {
-  /* Highlighter stroke across the lower half of the words; fainter on dark paper so the words stay readable */
-  --hl-c: color-mix(in oklab, var(--hl) var(--nb-hl), transparent);
-  background: linear-gradient(transparent 52%, var(--hl-c) 52%, var(--hl-c) 90%, transparent 90%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding-inline: 0.1em;
-  margin-inline: -0.1em;
-}
-/* What it means: down at the foot of the page, on the ruled lines, in a size you can read from across the room */
+/* What it means: low on the page, on the ruled lines, in a size you can read from across the room */
 .notebook-line {
   margin-top: auto;
   font-size: 9.6cqw;
@@ -703,6 +703,40 @@ html[data-motion="reduce"] .collapse-grid {
   letter-spacing: -0.02em;
   color: var(--nb-ink-2);
   text-wrap: pretty;
+}
+/* What it covers: small liquid-glass chips on the last two rules. Each chip plus its row gap is one
+   rule tall, so the rows sit on the lines. No backdrop blur: under them is plain paper, so a blur would
+   cost a GPU layer per chip on every swinging card and show nothing */
+.notebook-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4cqw 2cqw;
+  height: calc(2 * var(--lh));
+  margin: 0;
+  /* Low in its rule, for a little air under the line above */
+  padding: 2.6cqw 0 0;
+  list-style: none;
+}
+.notebook-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 8cqw;
+  padding: 0 3.4cqw;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 4.3cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--nb-ink-2);
+  background: linear-gradient(180deg, var(--nb-chip-hi) -160%, transparent 70%), var(--nb-chip);
+  box-shadow:
+    inset 0 1px 0 var(--nb-chip-hi),
+    inset 0 -1px 0 var(--nb-chip-lo),
+    0 0 0 1px var(--nb-chip-edge),
+    0 1.2cqw 2.4cqw -1.2cqw var(--nb-chip-drop);
 }
 
 /* ------------------------------------------------------------------
