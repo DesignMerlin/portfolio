@@ -59,6 +59,8 @@ export type ProjectDetail = {
   tldr?: [string, string, string];
   /** The live product, for a Visit site link */
   site?: string;
+  /** The link's label, when "Visit site" wouldn't say where it goes (an app store listing) */
+  siteLabel?: string;
   figure?: { value: string; label: string };
 };
 
@@ -177,6 +179,7 @@ export const details: Record<string, ProjectDetail> = {
   "immigify-case-tracker": {
     headline: "Know where your immigration case stands, and what comes next",
     site: "https://play.google.com/store/apps/details?id=com.worldsalt3.immigify&pcampaignid=web_share",
+    siteLabel: "Get it on Google Play",
     tags: ["AI", "Immigration tech", "Mobile"],
     kind: "mobile",
     challenge:
