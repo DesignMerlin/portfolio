@@ -550,3 +550,4 @@ Measured on a 390×844 touch viewport with the CPU slowed 4× (a mid-range Andro
 - Highlighter behind the titles removed (Samuel). The per-card tints went with it.
 - New sixth card, UX audit: "I find where people get stuck, and show what to fix first." Chips: UX evaluation, User journeys, Interface redesign (the wording in Samuel's reference screenshot). Interaction design's chips (Samuel: "prototype, and respective one"): Prototypes, Micro-interactions, Motion design. TODO: Samuel to confirm the UX audit line and those chips.
 - `Skill.detail` / `tools` are optional now; nothing renders them.
+- Follow-up (Samuel: "a one line space before the chips"): one blank rule between the line and the chips. To keep the gap between title and line on four-line cards, the card grew one rule (ratio 0.76 → 0.70) and the page now ends its content on rule 11.
