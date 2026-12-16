@@ -144,26 +144,6 @@ export default async function OpengraphImage() {
           >
             {nb("Hi, I'm Psalmuhel")}
           </div>
-          <div
-            style={{
-              display: "flex",
-              position: "absolute",
-              right: -26,
-              top: 26,
-              height: 46,
-              alignItems: "center",
-              padding: "0 18px",
-              borderRadius: 46,
-              background: "#c7f0d8",
-              color: "#0f4d2f",
-              fontSize: 21,
-              fontWeight: 500,
-              transform: "rotate(9deg)",
-              boxShadow: "inset 0 2px 0 rgba(255,255,255,0.7), 0 12px 22px -12px rgba(15,77,47,0.5)",
-            }}
-          >
-            {nb("Lagos, WAT")}
-          </div>
         </div>
       </div>
     ),
