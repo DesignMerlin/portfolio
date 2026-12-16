@@ -55,7 +55,7 @@ export const defaultRopeSettings: RopeCarouselSettings = {
   width: 330,
   mobileWidth: 272,
   gap: 34,
-  ratio: 0.76,
+  ratio: 0.7,
   radius: 14,
   cardShadow: true,
   tilt: 3.5,
