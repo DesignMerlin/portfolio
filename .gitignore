@@ -26,3 +26,6 @@ next-env.d.ts
 
 # Launch film working files (scripts/launch-film)
 .launch-film/
+
+# Cabinet Grotesk: fetched by scripts/fetch-fonts.mjs (its licence forbids redistributing it in a public repo)
+app/fonts/CabinetGrotesk-*

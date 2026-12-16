@@ -535,3 +535,10 @@ Measured on a 390×844 touch viewport with the CPU slowed 4× (a mid-range Andro
 - Lint had two errors from the launch-film scripts (a require() in sheet.cjs, now sheet.mjs, and a bare expression in clock.js). Fixed.
 - interact.mjs takes BASE to test any server (defaults to :3100).
 - Not changed, noted: four files nothing imports (components/home/ask-ai-links.tsx, contact-composer.tsx, portrait.tsx, components/ui/use-media-query.ts); the case-study prototypes are wired into MDX but not shown on project pages (lazy, so they cost nothing to load). Each page loads about 300 KB of JavaScript (compressed): React and Next.js about 113 KB, Motion 50 KB, matter-js about 43 KB on the home page only; Motion's LazyMotion would save about 30 KB.
+
+## 2026-12-16: Fonts, Cabinet Grotesk headings + Geist body
+
+- Samuel: headers in Cabinet Grotesk, subtext in Geist. `--font-display` is Cabinet (h1–h3, `.font-display`, the intro name, notebook titles); `--font-sans` is Geist (body, nav, buttons, tags). JetBrains Mono unchanged. Tracking rules unchanged (headings max(-2px, -0.035em), body -1.5%).
+- Cabinet Grotesk is from Fontshare (ITF Free Font License): self-hosting on our own site is allowed, redistributing the file isn't, and this repo is public. So the files are gitignored and `scripts/fetch-fonts.mjs` downloads them before `pnpm dev` / `pnpm build` (also on Vercel); next/font/local then serves them from our domain. If Fontshare is down and the files aren't cached, the build fails loudly rather than shipping fallback headings.
+- Cabinet uses its static Medium (500) and Bold (700) files, ~41 KB together, same as the variable file. It has no 600, so headings set at 600 render Bold.
+- Geist comes from next/font/google (one variable file). Playwright's Windows WebKit drops font variations, so every Geist weight looks the same there; that's the test engine, not Safari (Geist from Google was the body font before and looked right). Don't "fix" it with Geist's static files: they're ~46 KB each.

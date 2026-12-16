@@ -19,8 +19,8 @@
   --color-signal: var(--signal);
   --color-danger: var(--danger);
 
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cabinet), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Type scale (1.25 minor third-ish, display is fluid) */
@@ -113,7 +113,7 @@
   }
 
   /* Type tracking (Samuel: "tighter between letters").
-     One family, Bricolage. Headings and display: -2px, as Samuel asked, easing off on the smaller
+     Cabinet Grotesk for headings, Geist for body. Headings and display: -2px, as Samuel asked, easing off on the smaller
      ones where that would crush the letters. Body text takes -1.5%, set per element so each size
      computes its own value (an inherited em arrives as the parent's px).
      :where() keeps both at zero specificity, so tracking utilities still win. Mono stays at 0. */
