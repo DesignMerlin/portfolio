@@ -176,6 +176,7 @@ export const details: Record<string, ProjectDetail> = {
   // Written from the screens themselves. TODO: Samuel to confirm the copy, the year, and what may be shown
   "immigify-case-tracker": {
     headline: "Know where your immigration case stands, and what comes next",
+    site: "https://play.google.com/store/apps/details?id=com.worldsalt3.immigify&pcampaignid=web_share",
     tags: ["AI", "Immigration tech", "Mobile"],
     kind: "mobile",
     challenge:
@@ -531,6 +532,7 @@ export const details: Record<string, ProjectDetail> = {
     time: "2026",
     platform: "Web",
     company: "Voxdeed",
+    site: "https://voxdeed.com",
     tldr: [
       "Voxdeed is an AI legal tech product I'm co-founding, pre-launch.",
       "It turns a verbal business agreement (a WhatsApp voice note, a call, a conversation) into a drafted contract both sides sign.",
